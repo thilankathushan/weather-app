@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app">
+
+    <header class="app-header">
+      <h1 class="app-title">Weather</h1>
+      <button class="theme-btn" id="themeBtn">Dark</button>
+    </header>
+
+    <!-- Search bar -->
+    <div class="search-row">
+      <input
+        type="text"
+        id="cityInput"
+        class="city-input"
+        placeholder="Search city..."
+        autocomplete="off"
+      />
+      <button class="search-btn" id="searchBtn">Search</button>
+      <button class="location-btn" id="locationBtn" title="Use my location">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Error message -->
+    <p class="error-msg" id="errorMsg"></p>
+
+    <!-- Loading spinner -->
+    <div class="spinner" id="spinner"></div>
+
+    <!-- Main weather card (hidden until data loads) -->
+    <div class="weather-card" id="weatherCard">
+
+      <div class="card-top">
+        <div>
+          <h2 class="city-name" id="cityName">—</h2>
+          <p class="country" id="country"></p>
+          <p class="date-time" id="dateTime"></p>
+        </div>
+        <div class="weather-icon" id="weatherIcon">☀️</div>
+      </div>
+
+      <div class="temp-row">
+        <span class="temp" id="temp">—</span>
+        <div class="temp-toggle">
+          <button class="unit-btn active" id="celsiusBtn">°C</button>
+          <button class="unit-btn" id="fahrenheitBtn">°F</button>
+        </div>
+      </div>
+
+      <p class="description" id="description">—</p>
+
+      <!-- Stats grid -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">Feels like</span>
+          <span class="stat-value" id="feelsLike">—</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Humidity</span>
+          <span class="stat-value" id="humidity">—</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Wind</span>
+          <span class="stat-value" id="wind">—</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Visibility</span>
+          <span class="stat-value" id="visibility">—</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Pressure</span>
+          <span class="stat-value" id="pressure">—</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">UV Index</span>
+          <span class="stat-value" id="uvIndex">—</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Recent searches -->
+    <div class="recent-section" id="recentSection">
+      <p class="recent-label">Recent searches</p>
+      <div class="recent-list" id="recentList"></div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
